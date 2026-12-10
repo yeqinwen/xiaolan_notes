@@ -1,0 +1,2 @@
+[mcneel/rhino3dm: Libraries based on OpenNURBS with a RhinoCommon style](https://github.com/mcneel/rhino3dm)
+[Rhino - rhino3dm 库](https://www.rhino3d.com/cn/features/developer/rhino3dm/?utm_source=chatgpt.com)

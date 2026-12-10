@@ -1,0 +1,1 @@
+[hhoppe/Mesh-processing-library: C++ libraries and programs demonstrating mesh processing research published in ACM SIGGRAPH (1992-2003)](https://github.com/hhoppe/Mesh-processing-library)

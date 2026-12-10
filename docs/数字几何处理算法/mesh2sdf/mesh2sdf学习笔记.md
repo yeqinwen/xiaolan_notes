@@ -7,3 +7,6 @@
 [zzilch/Mesh2Volume: Tools for converting mesh to signed distance field volume (Mesh2SDF)](https://github.com/zzilch/Mesh2Volume)
 
 [qiisun/mesh2sdf-MP: Mesh2sdf is slow? Try on multiprocessing](https://github.com/qiisun/mesh2sdf-MP)
+
+[nzfeng/points-as-tori: Implementation of "Points as Tori: Fast Pointwise Signed Distance for Point Clouds", presented by Nicole Feng, Ioannis Gkioulekas, and Keenan Crane at SIGGRAPH 2026.](https://github.com/nzfeng/points-as-tori)
+

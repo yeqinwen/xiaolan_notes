@@ -1,14 +1,34 @@
 
-[HTDerekLiu/BlenderToolbox: Some simple Blender scripts for rendering paper figures](https://github.com/HTDerekLiu/BlenderToolbox)
-
-[Silvia Sellán | Blender Course I: Rendering a paper figure with Blender](https://www.silviasellan.com/posts/blender_figure/)
-
-[yuki-koyama/blender-cli-rendering: Blender Python scripts for rendering images directly from command-line interface](https://github.com/yuki-koyama/blender-cli-rendering)
 
 
-python可视化的库，很有用
-[heiwang1997/pycg: Publicate better graphs!](https://github.com/heiwang1997/pycg)
-![[Pasted image 20261210180154.png]]
+1. 导入mesh，设置mesh材质
+2. 设置环境光
+3. 添加地平面，设置地平面颜色
+4. 设置渲染器和属性
+
+
+渲染的地平面为什么是灰色，而不是白色？
+
+**解决方法**：进入“渲染属性（Render Properties）”面板，找到“色彩管理（Color Management）”选项卡，将“查看变换（View Transform）”从默认的“Filmic”更改为**“标准（Standard）”**或**“原始（Raw）”**。这样可以直接输出未经压缩的纯白色
+
+![[Untitled2.png]]
+
+
+
+|                                                                                                                                                                             |                                      |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| [Silvia Sellán \| Blender Course I: Rendering a paper figure with Blender](https://www.silviasellan.com/posts/blender_figure/)<br>                                          | ![[Pasted image 20261210194251.png]] |
+| [HTDerekLiu/BlenderToolbox: Some simple Blender scripts for rendering paper figures](https://github.com/HTDerekLiu/BlenderToolbox)<br>                                      | ![[Pasted image 20261210193716.png]] |
+| [heiwang1997/pycg: Publicate better graphs!](https://github.com/heiwang1997/pycg) python可视化的库，很有用                                                                           | ![[Pasted image 20261210180154.png]] |
+| [yuki-koyama/blender-cli-rendering: Blender Python scripts for rendering images directly from command-line interface](https://github.com/yuki-koyama/blender-cli-rendering) | ![[Pasted image 20261210193843.png]] |
+| <br>[francisengelmann/PyViz3D: PyViz3D is a web-based visualizer for 3D objects and point clouds.](https://github.com/francisengelmann/PyViz3D)                             | ![[Pasted image 20261210185956.png]] |
+| [yuki-koyama/armature-proxy-mesh: A Blender add-on for easy creation of proxy meshes for a selected armature object](https://github.com/yuki-koyama/armature-proxy-mesh)    | ![[Pasted image 20261210194143.png]] |
+
+
+
+
+
+
 
 
 

@@ -10,3 +10,6 @@
 
 [nzfeng/points-as-tori: Implementation of "Points as Tori: Fast Pointwise Signed Distance for Point Clouds", presented by Nicole Feng, Ioannis Gkioulekas, and Keenan Crane at SIGGRAPH 2026.](https://github.com/nzfeng/points-as-tori)
 
+
+[UM-ARM-Lab/pytorch_volumetric: Volumetric structures such as voxels and SDFs implemented in pytorch](https://github.com/UM-ARM-Lab/pytorch_volumetric)
+

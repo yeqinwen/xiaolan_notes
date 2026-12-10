@@ -886,8 +886,199 @@ ps.show()
 ## 6 polyscope项目选项
 
 
-## 7 polyscope场景选项
-### 7.1 设置场景背景颜色 
+可视化sub_mesh的技巧
+```python
+ps_mesh = ps.register_surface_mesh("mesh", v, f)  
+ps_sub_mesh = ps.register_surface_mesh("sub_mesh", v, f[sub_mesh_f_ids])  
+```
+
+
+### 6.1 平滑和平面着色
+
+```python
+import numpy as np  
+import polyscope as ps  
+import igl  
+  
+v, f = igl.read_triangle_mesh("spot_low_resolution.obj")  
+  
+ps.init()  
+ps_spot = ps.register_surface_mesh("spot", v, f,  
+                                   color=np.array([0, 91, 255]) / 255,  
+                                   # edge_width=0.3,  
+                                   edge_color=[1, 1, 1],  
+                                   # smooth_shade=True,  
+                                   # material="flat"                                   )  
+  
+ps.set_view_projection_mode("perspective")  # orthographic 正交投影   perspective 透视投影  
+# ps.set_navigation_style("planar")  # ['turntable','free','planar','none','first_person']  
+ps.set_ground_plane_mode("tile_reflection")  # ['none','tile','tile_reflection','shadow_only']  
+# ps.set_ground_plane_height(-0.001)  # 这两行有用  
+ps.set_shadow_blur_iters(3)  # 模糊的程度，这个数值可以设置很大  
+ps.set_shadow_darkness(0.5)  # 这个数值也可以设置很大  
+ps.set_up_dir("y_up")  # 这个和设置视角会冲突，因此在添加视角参数时，这一行要注释掉  
+ps.set_front_dir('z_front')  # 这两行有用  
+ps.set_SSAA_factor(4)  
+ps.show()
+```
+
+![[Pasted image 20260706161458.png]]
+
+```python
+import numpy as np  
+import polyscope as ps  
+import igl  
+  
+v, f = igl.read_triangle_mesh("spot_low_resolution.obj")  
+  
+ps.init()  
+ps_spot = ps.register_surface_mesh("spot", v, f,  
+                                   color=np.array([0, 91, 255]) / 255,  
+                                   # edge_width=0.3,  
+                                   edge_color=[1, 1, 1],  
+                                   smooth_shade=True,  
+                                   # material="flat"  
+                                   )  
+  
+ps.set_view_projection_mode("perspective")  # orthographic 正交投影   perspective 透视投影  
+# ps.set_navigation_style("planar")  # ['turntable','free','planar','none','first_person']  
+ps.set_ground_plane_mode("tile_reflection")  # ['none','tile','tile_reflection','shadow_only']  
+# ps.set_ground_plane_height(-0.001)  # 这两行有用  
+ps.set_shadow_blur_iters(3)  # 模糊的程度，这个数值可以设置很大  
+ps.set_shadow_darkness(0.5)  # 这个数值也可以设置很大  
+ps.set_up_dir("y_up")  # 这个和设置视角会冲突，因此在添加视角参数时，这一行要注释掉  
+ps.set_front_dir('z_front')  # 这两行有用  
+ps.set_SSAA_factor(4)  
+ps.show()
+```
+
+![[Pasted image 20260706161525.png]]
+
+### 6.2 材质设置
+[Materials - Polyscope - Python](https://polyscope.run/py/features/materials/)
+
+```python
+import numpy as np  
+import polyscope as ps  
+import igl  
+  
+v, f = igl.read_triangle_mesh("spot_low_resolution.obj")  
+  
+ps.init()  
+ps_spot = ps.register_surface_mesh("spot", v, f,  
+                                   color=np.array([0, 91, 255]) / 255,  
+                                   # edge_width=0.3,  
+                                   edge_color=[1, 1, 1],  
+                                   smooth_shade=True,  
+                                   material="mud"  
+                                   )  
+  
+ps.set_view_projection_mode("perspective")  # orthographic 正交投影   perspective 透视投影  
+# ps.set_navigation_style("planar")  # ['turntable','free','planar','none','first_person']  
+ps.set_ground_plane_mode("tile_reflection")  # ['none','tile','tile_reflection','shadow_only']  
+# ps.set_ground_plane_height(-0.001)  # 这两行有用  
+ps.set_shadow_blur_iters(3)  # 模糊的程度，这个数值可以设置很大  
+ps.set_shadow_darkness(0.5)  # 这个数值也可以设置很大  
+ps.set_up_dir("y_up")  # 这个和设置视角会冲突，因此在添加视角参数时，这一行要注释掉  
+ps.set_front_dir('z_front')  # 这两行有用  
+ps.set_SSAA_factor(4)  
+ps.show()
+```
+
+```python
+ material="mud"  
+```
+
+![[Pasted image 20260706161717.png]]
+
+```python
+material="clay"
+```
+
+![[Pasted image 20260706161907.png]]
+
+
+```python
+material="normal"
+```
+
+![[Pasted image 20260706161955.png]]
+
+
+## 7 colormaps
+
+[Color Maps - Polyscope - Python](https://polyscope.run/py/features/color_maps/)
+
+
+
+
+## 8 正交视角和透视视角
+
+```python
+ps.set_view_projection_mode("perspective")  # orthographic 正交投影   perspective 透视投影
+```
+
+透视视角（有近大远小的感觉）
+
+![[Pasted image 20260706162238.png]]
+
+正交视角
+![[Pasted image 20260706162331.png]]
+
+## 9 地平面和投影
+
+```python
+import numpy as np  
+import polyscope as ps  
+import igl  
+  
+v, f = igl.read_triangle_mesh("spot_low_resolution.obj")  
+  
+ps.init()  
+ps_spot = ps.register_surface_mesh("spot", v, f,  
+                                   color=np.array([0, 91, 255]) / 255,  
+                                   # edge_width=0.3,  
+                                   edge_color=[1, 1, 1],  
+                                   smooth_shade=True,  
+                                   # material="normal"  
+                                   )  
+  
+ps.set_view_projection_mode("perspective")  # orthographic 正交投影   perspective 透视投影  
+# ps.set_navigation_style("none")  # ['turntable','free','planar','none','first_person']  
+ps.set_ground_plane_mode("shadow_only")  # ['none','tile','tile_reflection','shadow_only']  
+# ps.set_ground_plane_height(-0.001)  # 这两行有用  
+ps.set_shadow_blur_iters(3)  # 模糊的程度，这个数值可以设置很大  
+ps.set_shadow_darkness(0.8)  # 这个数值也可以设置很大  
+ps.set_up_dir("y_up")  # 这个和设置视角会冲突，因此在添加视角参数时，这一行要注释掉  
+ps.set_front_dir('z_front')  # 这两行有用  
+ps.set_SSAA_factor(4)  
+ps.show()
+```
+
+
+无地平面
+```python
+ps.set_ground_plane_mode("none")  # ['none','tile','tile_reflection','shadow_only']
+```
+
+![[Pasted image 20260706162801.png]]
+
+地平面与阴影
+```python
+ps.set_ground_plane_mode("shadow_only")  # ['none','tile','tile_reflection','shadow_only']
+ps.set_shadow_darkness(0.8)  # 这个数值也可以设置很大
+```
+
+![[Pasted image 20260706162934.png]]
+
+
+
+
+
+
+
+## 10 polyscope场景选项
+### 10.1 设置场景背景颜色 
 
 默认背景颜色是白色 [1, 1, 1] 
 
@@ -899,8 +1090,8 @@ ps.show()
 
 
 
-## 8 切平面
-### 8.1 添加切平面方法
+## 11 切平面
+### 11.1 添加切平面方法
 添加切平面
 ```python
 ps_plane = ps.add_scene_slice_plane()  
@@ -1002,7 +1193,7 @@ ps.show()
 | 切平面1+2 | ![](assets/Pasted%20image%2020261014083424.png) |
 
 
-### 8.2 切平面参数设置
+### 11.2 切平面参数设置
 ```python
 ps_plane.set_draw_plane(True)  # render the semi-transparent gridded plane  
 ps_plane.set_draw_widget(True)
@@ -1021,8 +1212,8 @@ ps_plane.set_transparency(1) # 默认是0.5半透明，1是不透明
 
 
 
-## 9 polyscope管理视角
-### 9.1 初始可视化
+## 12 polyscope管理视角
+### 12.1 初始可视化
 
 ```python
 import igl
@@ -1056,7 +1247,7 @@ ps.show()
 
 ![](assets/Pasted%20image%2020260902215855.png)
 
-### 9.2 获取视角参数
+### 12.2 获取视角参数
 
 在可视化时，可以旋转mesh到合适的视角，然后将该视角参数保存为json文件，下次可视化时加载json参数设置视角即可
 
@@ -1099,7 +1290,7 @@ with open('my_view.json', "w") as fp:
 
 ![](assets/Pasted%20image%2020260902220102.png)
 
-### 9.3 加载保存的视角参数
+### 12.3 加载保存的视角参数
 
 ```python
 import igl
@@ -1140,7 +1331,7 @@ ps.show()
 ![](assets/Pasted%20image%2020260902220229.png)
 
 
-### 9.4 直接设置视角参数
+### 12.4 直接设置视角参数
 
 在代码内部直接设置视角参数，无需加载json文件
 
@@ -1185,7 +1376,7 @@ ps.show()
 ![](assets/Pasted%20image%2020260902221432.png)
 
 
-### 9.5 常用视角
+### 12.5 常用视角
 
 常用的视角有：常用窗口、方形窗口、全屏窗口
 
@@ -1239,17 +1430,17 @@ my_view = ("{\"farClipRatio\":20.0,"
 |      | # ps.set_view_projection_mode("perspective") 这一行要 注释掉 |
 
 
-## 10 polyscope管理相机
+## 13 polyscope管理相机
 
 
 
 
 
 
-## 11 polyscope添加量
+## 14 polyscope添加量
 
-### 11.1 标量add_scalar_quantity
-#### 11.1.1 每个顶点添加标量量
+### 14.1 标量add_scalar_quantity
+#### 14.1.1 每个顶点添加标量量
 
 ```python
 import polyscope as ps
@@ -1290,7 +1481,7 @@ ps.show()
 
 
 
-#### 11.1.2 每个面添加标量量
+#### 14.1.2 每个面添加标量量
 
 
 ```python
@@ -1334,9 +1525,9 @@ ps.show()
 ![](assets/Pasted%20image%2020260915163525.png)
 
 
-### 11.2 颜色add_color_quantity
+### 14.2 颜色add_color_quantity
 
-#### 11.2.1 每个顶点添加颜色量
+#### 14.2.1 每个顶点添加颜色量
 
 ```python
 import igl
@@ -1388,7 +1579,7 @@ ps.show()
 
 
 
-#### 11.2.2 每个面添加颜色量
+#### 14.2.2 每个面添加颜色量
 
 ```python
 import polyscope as ps
@@ -1436,9 +1627,9 @@ ps.show()
 ![](assets/Pasted%20image%2020260915164231.png)
 
 
-### 11.3 向量add_vector_quantity
+### 14.3 向量add_vector_quantity
 
-#### 11.3.1 每个顶点上添加向量量
+#### 14.3.1 每个顶点上添加向量量
 
 ```python
 import numpy as np
@@ -1485,7 +1676,7 @@ ps.show()
 ![](assets/Pasted%20image%2020260915161947.png)
 
 
-#### 11.3.2 每个面上添加向量量
+#### 14.3.2 每个面上添加向量量
 
 ```python
 import numpy as np
@@ -1530,9 +1721,9 @@ ps.show()
 
 ![](assets/Pasted%20image%2020260915162037.png)
 
-### 11.4 参数化add_parameterization_quantity
+### 14.4 参数化add_parameterization_quantity
 
-#### 11.4.1 给3D服装添加参数化量
+#### 14.4.1 给3D服装添加参数化量
 
 ```python
 import numpy as np
@@ -1578,7 +1769,7 @@ ps.show()
 
 ```
 
-#### 11.4.2 给2D样板添加参数化量
+#### 14.4.2 给2D样板添加参数化量
 
 ```python
 import numpy as np
@@ -1624,7 +1815,7 @@ ps.show()
 |                  在3D服装上添加参数化量                   |                  在2D样板上添加参数化量                   |
 
 
-#### 11.4.3 参数量可视化设置
+#### 14.4.3 参数量可视化设置
 
 
 ![](assets/Pasted%20image%2020260915194006.png)
@@ -1656,7 +1847,7 @@ add_parameterization_quantity("3D_para", param_v,
 
 
 
-### 11.5 纹理贴图
+### 14.5 纹理贴图
 
 **add_scalar_quantity + defined_on='texture'**
 图像数据是标量（每个像素一个值），可视化时通过 colormap 映射成颜色。适合展示密度、温度、高度等标量场。
@@ -1666,7 +1857,7 @@ add_parameterization_quantity("3D_para", param_v,
 
 add_color_quantity的texture是一张rgb图，形状为(height,width,3) 
 
-#### 11.5.1 使用vertices法为smpl添加纹理
+#### 14.5.1 使用vertices法为smpl添加纹理
 
 ```
 smpl_uv.obj和f_02_alb.002.png是在SMPL官方网站上下载的
@@ -1741,7 +1932,7 @@ ps.show()
 |                       纹理图                       |                       法线图                       |
 
 
-#### 11.5.2 使用corners法为smpl添加纹理
+#### 14.5.2 使用corners法为smpl添加纹理
 
 add_color_quantity()
 
@@ -1803,31 +1994,35 @@ ps.show()
 ```
 
 
-## 12 polyscope的Color Maps
+## 15 polyscope的Color Maps
 
 
-## 13 polyscope可视化uv
-
-
-
-
-## 14 polyscope动画
-### 14.1 循环动画
-
-### 14.2 frame_trick动画
-
-### 14.3 Callback交互式动画
-
-
-
-## 15 polyscope交互式GUI
+## 16 polyscope可视化uv
 
 
 
 
-## 16 有用mesh操作
+## 17 polyscope动画
+### 17.1 循环动画
 
-### 16.1 归一化mesh
+### 17.2 frame_trick动画
+
+### 17.3 Callback交互式动画
+
+
+
+## 18 polyscope交互式GUI
+
+
+
+
+
+
+
+
+## 19 有用mesh操作
+
+### 19.1 归一化mesh
 
 ```python
 import igl
@@ -1894,7 +2089,7 @@ ps.show()
 ![](assets/Pasted%20image%2020260915161358.png)
 
 
-### 16.2 将mesh采样为点云
+### 19.2 将mesh采样为点云
 
 ```python
 import igl
@@ -1936,7 +2131,7 @@ ps.show()
 
 ![](assets/Pasted%20image%2020260915161606.png)
 
-### 16.3 将mesh沿顶点偏移一段距离
+### 19.3 将mesh沿顶点偏移一段距离
 
 ```python
 import polyscope as ps

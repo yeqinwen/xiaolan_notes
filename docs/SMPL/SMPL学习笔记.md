@@ -1,4 +1,14 @@
 
+[JunukCha/textured_smpl](https://github.com/JunukCha/textured_smpl)
+SMPL纹理
+
+[SMPL基础 | Modesty.](https://toddy110.github.io/2025/09/19/SMPL%E5%9F%BA%E7%A1%80/)
+
+
+[IsshikiHugh/LearningHumans: Code snippets for understanding common techniques for virtual humans.](https://github.com/IsshikiHugh/LearningHumans)
+smpl相关的讲解，很有用
+
+
 
 
 ## 1 拟合扫描人体

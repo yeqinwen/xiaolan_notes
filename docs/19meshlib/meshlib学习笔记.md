@@ -1,0 +1,1 @@
+[MeshInspector/MeshLib: 3D geometry processing SDK: fast mesh boolean, mesh repair, decimation, remeshing, offset, point cloud triangulation and ICP registration. C++ with Python, C#, C and JavaScript bindings.](https://github.com/MeshInspector/MeshLib)

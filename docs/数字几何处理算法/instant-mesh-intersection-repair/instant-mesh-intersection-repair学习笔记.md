@@ -1,0 +1,1 @@
+[wonjongg/instant-mesh-intersection-repair: [SIGGRAPH 2025] Official Implementation of "Instant Self-Intersection Repair for 3D Meshes"](https://github.com/wonjongg/instant-mesh-intersection-repair)

@@ -13,3 +13,9 @@
 
 [UM-ARM-Lab/pytorch_volumetric: Volumetric structures such as voxels and SDFs implemented in pytorch](https://github.com/UM-ARM-Lab/pytorch_volumetric)
 
+
+
+|                                                                                                                        |                                      |
+| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| [marian42/mesh_to_sdf: Calculate signed distance fields for arbitrary meshes](https://github.com/marian42/mesh_to_sdf) | ![[Pasted image 20261211124455.png]] |
+
